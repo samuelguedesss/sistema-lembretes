@@ -15,10 +15,13 @@ export class UsuarioService {
 
         const hashSenha = await bcrypt.hash(dados.senha, 10)
 
-        await this.repository.criar({
+       const usuarioCriado = await this.repository.criar({
             ...dados,
             senha: hashSenha,
         });
+
+        const { senha, ...usuarioSemSenha } = usuarioCriado.toJSON()
+        return usuarioSemSenha
     }
 
     async usuarioId(id) {
