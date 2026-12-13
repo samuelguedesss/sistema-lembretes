@@ -24,8 +24,8 @@ export class UsuarioService {
         return usuarioSemSenha
     }
 
-    async usuarioId(id) {
-        return this.repository.usuarioId(id);
+    async buscarPorId(id) {
+        return await this.repository.buscarPorId(id);
     };
 
 }

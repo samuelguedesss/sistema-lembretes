@@ -1,13 +1,25 @@
+import { ConflictError } from '../error/AppError.js'
+import { UniqueConstraintError } from 'sequelize'
+
 export class UsuarioRepository {
     constructor(model) {
         this.model = model
     }
 
+    
     async criar(dados) {
-        return await this.model.create(dados);
+        try {
+            return await this.model.create(dados);
+        } catch (error) {
+            if(error instanceof UniqueConstraintError) {
+                throw new ConflictError('Usuario')
+            } else {
+                throw error
+            }
+        }
     }
 
-    async usuarioId(id) {
+    async buscarPorId(id) {
         return await this.model.findByPk(id);
     }
 
@@ -16,4 +28,5 @@ export class UsuarioRepository {
             where: {email}
         });
     }
+
 }
